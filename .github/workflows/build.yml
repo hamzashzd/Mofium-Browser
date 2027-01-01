@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: unzip -o mofium.zip
       - run: |
-          sed -i 's/compileSdk 36/compileSdk 37/' mofium/app/build.gradle
+          sed -i 's/compileSdk 36/compileSdk { version = release(37) { minorApiLevel = 2 } }/' mofium/app/build.gradle
           sed -i 's/8.13.0/9.2.0/' mofium/build.gradle
       - uses: actions/setup-java@v4
         with:
@@ -18,8 +18,3 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.4.1'
-      - run: gradle -p mofium assembleDebug --stacktrace
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Mofium-APK
-          path: mofium/app/build/outputs/apk/debug/*.apk

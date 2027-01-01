@@ -2,6 +2,8 @@ name: Build Mofium APK
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -18,3 +20,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.4.1'
+      - run: gradle -p mofium assembleDebug --stacktrace
+      - run: |
+          cp mofium/app/build/outputs/apk/debug/app-debug.apk Mofium.apk
+          gh release create "v${{ github.run_number }}" Mofium.apk --title "Mofium ${{ github.run_number }}" --notes "Android APK"
+        env:
+          GH_TOKEN: ${{ github.token }}
